@@ -1,4 +1,4 @@
-/* Paleta Kitchen — hero canvas scrub, menu tabs, metre scroll, reveals, forms */
+/* Paleta Kitchen — hero canvas scrub, menu jump-nav, metre scroll, reveals, forms */
 (function () {
   'use strict';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,20 +13,24 @@
   const framePath = (i) => `${document.body.dataset.root || '.'}/frames/${frameDir}/${String(i + 1).padStart(4, '0')}.webp`;
 
   if (canvas && hasGsap && !reduceMotion) {
+    document.body.classList.remove('no-scrub');
     const ctx = canvas.getContext('2d');
     const images = new Array(FRAME_COUNT);
     let current = -1;
+    let pending = 0;
 
+    // Draw food in the upper ~62% of the viewport; copy owns the lower third.
     const draw = (i) => {
       const img = images[i];
       if (!img || !img.complete || i === current) return;
       current = i;
       const cw = canvas.width, ch = canvas.height;
-      const s = Math.min(cw / img.width, ch / img.height);
+      const zone = ch * 0.68;
+      const s = Math.min(cw / img.width, zone / img.height);
       const w = img.width * s, h = img.height * s;
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, cw, ch);
-      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      ctx.drawImage(img, (cw - w) / 2, Math.max(0, zone - h) / 2 + ch * 0.04, w, h);
     };
 
     const size = () => {
@@ -51,15 +55,13 @@
           canvas.style.display = 'block';
           size(); draw(0);
         }
-        // re-draw if the currently displayed frame just arrived
         if (i === pending) { current = -1; draw(i); }
       };
       setTimeout(() => { img.src = framePath(i); }, rank * 15);
       images[i] = img;
     });
 
-    let pending = 0;
-    const nearest = (i) => { // nearest loaded frame at or below i
+    const nearest = (i) => {
       for (let d = 0; d < FRAME_COUNT; d++) {
         if (images[i - d] && images[i - d].complete) return i - d;
         if (images[i + d] && images[i + d].complete) return i + d;
@@ -92,13 +94,11 @@
     });
     stages[0] && stages[0].classList.add('active');
   } else {
-    // Reduced motion / no GSAP: static payoff frame + all copy visible via CSS class
-    document.body.classList.add('no-scrub');
+    // Reduced motion / no GSAP: static hero, stages in normal flow (no overlap).
     if (poster) poster.src = (document.body.dataset.root || '.') + `/frames/${frameDir}/0043.webp`;
-    document.querySelectorAll('.hero-stage').forEach((el, i) => { if (i === 0 || i === 2) el.classList.add('active'); });
   }
 
-  /* ---------- Section reveals ---------- */
+  /* ---------- Section reveals & parallax ---------- */
   if (hasGsap && !reduceMotion) {
     document.querySelectorAll('.reveal').forEach((el) => {
       gsap.to(el, {
@@ -107,37 +107,57 @@
       });
     });
     document.querySelectorAll('[data-parallax]').forEach((el) => {
-      gsap.to(el, {
-        yPercent: -8, ease: 'none',
-        scrollTrigger: { trigger: el, scrub: true },
-      });
+      gsap.to(el, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: el, scrub: true } });
     });
-    // Metre platter horizontal drift
     const track = document.querySelector('.metre-track');
     if (track && track.scrollWidth > track.clientWidth) {
       gsap.to(track, {
         x: () => -(track.scrollWidth - track.clientWidth),
         ease: 'none',
-        scrollTrigger: { trigger: '.metre', start: 'top 20%', end: '+=120%', scrub: 0.5 },
+        scrollTrigger: { trigger: '.metre', start: 'top 15%', end: '+=120%', scrub: 0.5 },
       });
     }
   } else {
     document.querySelectorAll('.reveal').forEach((el) => el.classList.remove('reveal'));
-    const track = document.querySelector('.metre-track');
-    if (track) { track.style.overflowX = 'auto'; }
+    const scroller = document.querySelector('.metre-scroller');
+    if (scroller) scroller.style.overflowX = 'auto';
   }
 
-  /* ---------- Menu tabs ---------- */
-  const tabs = document.querySelectorAll('.menu-tab');
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      tabs.forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-      document.querySelectorAll('.menu-panel').forEach((p) =>
-        p.classList.toggle('active', p.id === tab.getAttribute('aria-controls')));
+  /* ---------- Scroll-spy: header nav + menu category bar ---------- */
+  const spy = (links, getTarget) => {
+    const map = new Map();
+    links.forEach((a) => {
+      const t = getTarget(a);
+      if (t) map.set(t, a);
     });
-  });
+    if (!map.size) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const a = map.get(e.target);
+        if (!a) return;
+        links.forEach((l) => l.classList.remove('active'));
+        a.classList.add('active');
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    map.forEach((_, t) => io.observe(t));
+  };
+  spy([...document.querySelectorAll('.main-nav a')],
+    (a) => document.querySelector(a.getAttribute('href')));
+  spy([...document.querySelectorAll('.menu-cats a')],
+    (a) => document.querySelector(a.getAttribute('href')));
+
+  /* ---------- Language toggle keeps your place ---------- */
+  const lang = document.querySelector('.lang-toggle');
+  if (lang) {
+    const base = lang.getAttribute('href');
+    const sync = () => { lang.href = base + location.hash; };
+    addEventListener('hashchange', sync);
+    lang.addEventListener('click', () => {
+      const active = document.querySelector('.main-nav a.active');
+      if (!location.hash && active) lang.href = base + active.getAttribute('href');
+    });
+  }
 
   /* ---------- Forms (relay endpoint TBC; graceful fallback) ---------- */
   document.querySelectorAll('form[data-form]').forEach((form) => {
@@ -151,9 +171,7 @@
         const endpoint = form.dataset.endpoint;
         if (!endpoint) throw new Error('no endpoint configured yet');
         const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: new FormData(form),
+          method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
         });
         if (!res.ok) throw new Error(res.statusText);
         msg.textContent = msg.dataset.ok;
@@ -171,8 +189,7 @@
   /* ---------- Mobile sticky bar appears after hero ---------- */
   const bar = document.querySelector('.mobile-bar');
   if (bar) {
-    const hero = document.querySelector('.hero');
     new IntersectionObserver(([e]) => bar.classList.toggle('visible', !e.isIntersecting),
-      { rootMargin: '-30% 0px 0px 0px' }).observe(hero);
+      { rootMargin: '-30% 0px 0px 0px' }).observe(document.querySelector('.hero'));
   }
 })();

@@ -26,14 +26,14 @@
  {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:00","closes":"23:00"}]}
 </script>
 </head>
-<body data-root=".">
+<body class="no-scrub" data-root=".">
 
 <header class="site-header">
   <div class="wrap">
     <a href="#" aria-label="Paleta Kitchen home"><img src="assets/pk-logo-tile-96.png" alt="Paleta Kitchen logo" class="logo-tile" width="44" height="44"></a>
     <a class="brand-name" href="#">Paleta Kitchen</a>
     <nav class="main-nav" aria-label="Main">
-      <a href="#menu">Menu</a><a href="#metre">Metre Platter</a><a href="#lunch">Lunch Club</a><a href="#kids">Kids</a><a href="#book">Book</a>
+      <a href="#menu">Menu</a><a href="#metre">Metre Platter</a><a href="#lunch">Lunch Club</a><a href="#kids">Kids</a><a href="#reviews">Reviews</a>
     </nav>
     <div class="header-cta">
       <a class="header-phone" href="tel:+442087071353">020 8707 1353</a>
@@ -67,20 +67,13 @@
           <a class="btn btn-primary" href="#book">Book a table</a>
           <a class="btn btn-secondary" href="#menu">See the menu</a>
         </div>
+        <p class="hero-proof"><span class="stars" aria-hidden="true">★★★★★</span> 90% recommend · 601 Facebook reviews · 5★ on Just Eat</p>
       </div>
     </div>
     <p class="scroll-hint">Scroll. We dare you. ↓</p>
     <a class="skip-link" href="#menu">Skip to menu ↓</a>
   </div>
 </section>
-
-<div class="proof-bar" role="complementary">
-  <div class="wrap">
-    <span><span class="stars" aria-hidden="true">★★★★★</span> 90% recommend · 601 reviews on Facebook</span>
-    <span>Feeding West London since <strong>2015</strong></span>
-    <span>Own fast delivery — straight from our kitchen</span>
-  </div>
-</div>
 
 <!-- STORY -->
 <section class="on-dark" id="story">
@@ -107,40 +100,59 @@
       <div><h3>Today's Special</h3><p>Soup of the day <strong>£3.95</strong> · Dish of the day <strong>£6.79</strong></p></div>
     </div>
 
-    <div class="menu-tabs" role="tablist" aria-label="Menu categories">
-      <button class="menu-tab active" role="tab" aria-selected="true" aria-controls="panel-pierogi">Pierogi</button>
-      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-starters">Starters</button>
-      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-soups">Soups</button>
-      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-mains">Mains</button>
-      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-salads">Salads</button>
-      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-kids">Kids</button>
-      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-sides">Sides</button>
-      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-desserts">Desserts</button>
+    
+    <div class="hits-grid">
+      <!-- TODO: replace golonka/żurek visuals with real photos when available -->
+      <div class="hit-card reveal">
+        <span class="sticker">Bestseller</span>
+        <img src="frames/1600/0001.webp" alt="Handmade pierogi with sour cream and fried onions" loading="lazy">
+        <div class="hit-body"><h3>Pierogi Ruskie</h3><p>Hand-pinched every morning. You've scrolled past them — now eat them.</p><p class="price-line">£9.29</p></div>
+      </div>
+      <div class="hit-card hit-golonka reveal">
+        <div class="hit-visual"><span class="big-name">Golonka</span></div>
+        <div class="hit-body"><h3>Roasted pork knuckle</h3><p>Slow-roasted, served on a pile of sauerkraut. Bring an appetite.</p><p class="price-line">£13.99</p></div>
+      </div>
+      <div class="hit-card hit-zurek reveal">
+        <div class="hit-visual"><span class="big-name">Żurek</span></div>
+        <div class="hit-body"><h3>Sour rye soup with egg</h3><p>The Polish cure for everything, simmered slow.</p><p class="price-line">£4.99</p></div>
+      </div>
     </div>
 
-    <div class="menu-panel active" id="panel-pierogi" role="tabpanel">
-      <div class="menu-item"><div><div class="name">Pierogi Ruskie</div><div class="desc">Cottage cheese &amp; potato — the dish of your dreams</div></div><div class="price">£9.29</div></div>
+    <nav class="menu-cats" aria-label="Menu categories"><a href="#menu-pierogi">Pierogi</a><a href="#menu-starters">Starters</a><a href="#menu-soups">Soups</a><a href="#menu-mains">Mains</a><a href="#menu-salads">Salads</a><a href="#menu-kids">Kids</a><a href="#menu-sides">Sides</a><a href="#menu-desserts">Desserts</a></nav>
+    <div class="menu-cat" id="menu-pierogi">
+      <h3>Pierogi</h3>
+      <div class="items">
+<div class="menu-item"><div><div class="name">Pierogi Ruskie</div><div class="desc">Cottage cheese &amp; potato — the dish of your dreams</div></div><div class="price">£9.29</div></div>
       <div class="menu-item"><div><div class="name">Pierogi with meat</div></div><div class="price">£9.29</div></div>
       <div class="menu-item"><div><div class="name">Pierogi with cabbage &amp; mushrooms</div></div><div class="price">£9.29</div></div>
       <div class="menu-item"><div><div class="name">Sweet pierogi with cheese &amp; raspberries</div></div><div class="price">£9.29</div></div>
+      </div>
     </div>
-    <div class="menu-panel" id="panel-starters" role="tabpanel">
-      <div class="menu-item"><div><div class="name">Garlic bread</div></div><div class="price">£4.49</div></div>
+    <div class="menu-cat" id="menu-starters">
+      <h3>Starters</h3>
+      <div class="items">
+<div class="menu-item"><div><div class="name">Garlic bread</div></div><div class="price">£4.49</div></div>
       <div class="menu-item"><div><div class="name">Grilled Oscypek cheese</div><div class="desc">With cranberries and a mixed salad</div></div><div class="price">£5.99</div></div>
       <div class="menu-item"><div><div class="name">Beef tenderloin carpaccio</div><div class="desc">Served on a mixed salad</div></div><div class="price">£11.49</div></div>
       <div class="menu-item"><div><div class="name">Herring in cream</div><div class="desc">Bread, butter</div></div><div class="price">£5.99</div></div>
       <div class="menu-item"><div><div class="name">Herring in oil</div><div class="desc">Bread, butter</div></div><div class="price">£5.99</div></div>
+      </div>
     </div>
-    <div class="menu-panel" id="panel-soups" role="tabpanel">
-      <div class="menu-item"><div><div class="name">Żurek with egg</div><div class="desc">Slow-simmered sour rye classic</div></div><div class="price">£4.99</div></div>
+    <div class="menu-cat" id="menu-soups">
+      <h3>Soups</h3>
+      <div class="items">
+<div class="menu-item"><div><div class="name">Żurek with egg</div><div class="desc">Slow-simmered sour rye classic</div></div><div class="price">£4.99</div></div>
       <div class="menu-item"><div><div class="name">Broth with noodles</div></div><div class="price">£4.49</div></div>
       <div class="menu-item"><div><div class="name">Tomato soup</div><div class="desc">With noodles or rice</div></div><div class="price">£4.49</div></div>
       <div class="menu-item"><div><div class="name">Tripe soup</div></div><div class="price">£5.49</div></div>
       <div class="menu-item"><div><div class="name">Borscht with dumplings</div></div><div class="price">£4.99</div></div>
       <div class="menu-item"><div><div class="name">Cup of borscht</div></div><div class="price">£2.99</div></div>
+      </div>
     </div>
-    <div class="menu-panel" id="panel-mains" role="tabpanel">
-      <div class="menu-item"><div><div class="name">Roasted pork knuckle</div><div class="desc">Served on a pile of sauerkraut</div></div><div class="price">£13.99</div></div>
+    <div class="menu-cat" id="menu-mains">
+      <h3>Mains</h3>
+      <div class="items">
+<div class="menu-item"><div><div class="name">Roasted pork knuckle</div><div class="desc">Served on a pile of sauerkraut</div></div><div class="price">£13.99</div></div>
       <div class="menu-item"><div><div class="name">Grilled pork tenderloin</div><div class="desc">Creamy mushroom sauce</div></div><div class="price">£13.99</div></div>
       <div class="menu-item"><div><div class="name">Fried salmon</div><div class="desc">Provençal sauce, sun-dried tomatoes, rice</div></div><div class="price">£13.99</div></div>
       <div class="menu-item"><div><div class="name">Grilled pork neck</div><div class="desc">With garlic dip</div></div><div class="price">£12.99</div></div>
@@ -153,31 +165,68 @@
       <div class="menu-item"><div><div class="name">De volaille with cheese</div></div><div class="price">£9.99</div></div>
       <div class="menu-item"><div><div class="name">Breaded chicken fillet</div></div><div class="price">£9.99</div></div>
       <div class="menu-item"><div><div class="name">Pork chop fried in lard</div></div><div class="price">£9.99</div></div>
+      </div>
     </div>
-    <div class="menu-panel" id="panel-salads" role="tabpanel">
-      <div class="menu-item"><div><div class="name">Salad with grilled chicken</div></div><div class="price">£11.99</div></div>
+    <div class="menu-cat" id="menu-salads">
+      <h3>Salads</h3>
+      <div class="items">
+<div class="menu-item"><div><div class="name">Salad with grilled chicken</div></div><div class="price">£11.99</div></div>
       <div class="menu-item"><div><div class="name">Salad with smoked salmon</div></div><div class="price">£11.99</div></div>
       <div class="menu-item"><div><div class="name">Greek salad</div></div><div class="price">£11.99</div></div>
       <div class="menu-item"><div><div class="name">Salad with Camembert cheese</div></div><div class="price">£11.99</div></div>
+      </div>
     </div>
-    <div class="menu-panel" id="panel-kids" role="tabpanel">
-      <div class="menu-item"><div><div class="name">Breaded chicken pieces</div><div class="desc">Fries, carrot salad, juice</div></div><div class="price">£5.99</div></div>
+    <div class="menu-cat" id="menu-kids">
+      <h3>Kids</h3>
+      <div class="items">
+<div class="menu-item"><div><div class="name">Breaded chicken pieces</div><div class="desc">Fries, carrot salad, juice</div></div><div class="price">£5.99</div></div>
       <div class="menu-item"><div><div class="name">Mini chicken burger</div><div class="desc">With fries, juice</div></div><div class="price">£5.99</div></div>
       <div class="menu-item"><div><div class="name">Sweet pierogi for kids</div><div class="desc">Cottage cheese &amp; raspberries, sweet cream, juice</div></div><div class="price">£5.99</div></div>
+      </div>
     </div>
-    <div class="menu-panel" id="panel-sides" role="tabpanel">
-      <div class="menu-item"><div><div class="name">Single side</div><div class="desc">Potatoes, fries, rice, buckwheat, sauerkraut, beetroot, carrot &amp; apple, pickled cucumber…</div></div><div class="price">£1.69</div></div>
+    <div class="menu-cat" id="menu-sides">
+      <h3>Sides</h3>
+      <div class="items">
+<div class="menu-item"><div><div class="name">Single side</div><div class="desc">Potatoes, fries, rice, buckwheat, sauerkraut, beetroot, carrot &amp; apple, pickled cucumber…</div></div><div class="price">£1.69</div></div>
       <div class="menu-item"><div><div class="name">3 side salads</div></div><div class="price">£3.69</div></div>
+      </div>
     </div>
-    <div class="menu-panel" id="panel-desserts" role="tabpanel">
-      <div class="menu-item"><div><div class="name">Warm apple pie</div><div class="desc">Ice cream, cream, raspberry sauce</div></div><div class="price">£5.49</div></div>
+    <div class="menu-cat" id="menu-desserts">
+      <h3>Desserts</h3>
+      <div class="items">
+<div class="menu-item"><div><div class="name">Warm apple pie</div><div class="desc">Ice cream, cream, raspberry sauce</div></div><div class="price">£5.49</div></div>
       <div class="menu-item"><div><div class="name">Ice cream with raspberries</div><div class="desc">Raspberry sauce &amp; cream</div></div><div class="price">£5.49</div></div>
       <div class="menu-item"><div><div class="name">Ice cream with chocolate sauce</div></div><div class="price">£5.49</div></div>
       <div class="menu-item"><div><div class="name">Pancakes</div><div class="desc">Cheese, jam, or Nutella</div></div><div class="price">£4.99</div></div>
       <div class="menu-item"><div><div class="name">Cake of the day</div></div><div class="price">£3.99</div></div>
+      </div>
     </div>
+
+    
     <p class="menu-note">Please ask about allergens when ordering — we know our dishes inside out.</p>
   </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery" id="delivery">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Hungry <span class="hl">now</span>? We deliver.</h2>
+      <p>Our own drivers bring it hot — or find us on your favourite app.</p>
+    </div>
+    <div class="delivery-apps reveal">
+      <a class="app-pill" href="tel:+447943059878"><span class="app-name">Order direct</span><span class="app-meta">07943 059878 · our own drivers</span></a>
+      <a class="app-pill" href="https://deliveroo.co.uk/menu/london/hounslow-west/paleta-kitchen-polish-restaurant" rel="noopener"><span class="app-name">Deliveroo</span><span class="app-meta">4.7 ★ Excellent</span></a>
+      <a class="app-pill" href="https://www.just-eat.co.uk/restaurants-paletapolishkitchen-hounslow/menu" rel="noopener"><span class="app-name">Just Eat</span><span class="app-meta">5 ★ · 312 reviews</span></a>
+      <a class="app-pill" href="https://www.ubereats.com/gb/store/paleta-kitchen-polish-restaurant/VGLMdBUvTFidJ4nw2sNvlA" rel="noopener"><span class="app-name">Uber Eats</span><span class="app-meta">15% off £35+</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FULL-BLEED BREAK -->
+<section class="bleed-break" aria-hidden="true">
+  <img src="frames/1600/0060.webp" alt="" loading="lazy">
+  <span class="handnote">Fresh from the pan!</span>
 </section>
 
 <!-- METRE PLATTER -->
@@ -188,6 +237,8 @@
     <p class="lead reveal"><em>Paleta</em> means palette — and pallet. So we serve our greatest hits on a full metre of wooden board: roasted ribs, pork knuckle on sauerkraut, chicken skewers, a mountain of mixed pierogi, marinated vegetables and garlic sauce. Built for birthdays, family Sundays, and anyone who hates choosing.</p>
   </div>
   <div class="wrap" style="margin-top:40px">
+    <div class="metre-scroller">
+    <div class="metre-board">
     <div class="metre-track">
       <div class="metre-card">
         <span class="sticker">Order 1 day ahead</span>
@@ -206,7 +257,10 @@
         <div class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href="tel:+442087071353">Call to pre-order</a></div>
       </div>
     </div>
-  </div>
+  <div class="metre-scale" aria-hidden="true"><span>0 cm</span><span>50 cm</span><span>100 cm</span></div>
+    </div>
+    </div>
+    </div>
 </section>
 
 <!-- LUNCH CLUB -->
@@ -243,7 +297,9 @@
       <p class="lead">While you take your time with the żurek, the little ones have their own playground — and every child gets an apple or something sweet from the chef. Kids' meals £5.99, juice included.</p>
       <p style="margin-top:20px"><span class="sticker">Free apple for every little diner</span></p>
     </div>
-    <div class="story-img reveal"><img src="frames/1600/0085.webp" alt="Pierogi with mash and cream splash" loading="lazy" width="1600" height="893"></div>
+    <div class="kids-collage reveal">
+      <div class="story-img"><img src="frames/1600/0085.webp" alt="Pierogi with mash and cream splash" loading="lazy" width="1600" height="893"></div>
+    </div>
   </div>
 </section>
 
@@ -292,6 +348,19 @@
   </div>
 </section>
 </main>
+
+
+<!-- INSTAGRAM -->
+<section class="ig-strip" id="insta">
+  <div class="wrap">
+    <p class="eyebrow reveal">@karolinataczynska</p>
+    <h2 class="reveal">What's on the pass <span class="hl">today</span>.</h2>
+    <div class="ig-grid reveal">
+      <!-- TODO: swap tiles for real Instagram photos before launch -->
+      <a href="https://www.instagram.com/karolinataczynska/" rel="noopener"><img src="frames/1600/0005.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/karolinataczynska/" rel="noopener"><img src="frames/1600/0018.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/karolinataczynska/" rel="noopener"><img src="frames/1600/0033.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/karolinataczynska/" rel="noopener"><img src="frames/1600/0050.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/karolinataczynska/" rel="noopener"><img src="frames/1600/0068.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/karolinataczynska/" rel="noopener"><img src="frames/1600/0082.webp" alt="" loading="lazy"></a>
+    </div>
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="wrap">
